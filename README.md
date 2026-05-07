@@ -130,20 +130,21 @@ email    : ashishravidas25@gmail.com
 
 ## 📊 GitHub Statistics
 
-<div align="center">
-
-<img height="180em" src="https://github-readme-stats.vercel.app/api?username=aashish251&show_icons=true&locale=en&theme=tokyonight&hide_border=true&count_private=true" alt="aashish251"/>
-&nbsp;&nbsp;
-<img height="180em" src="https://github-readme-stats.vercel.app/api/top-langs?username=aashish251&show_icons=true&locale=en&layout=compact&theme=tokyonight&hide_border=true" alt="aashish251"/>
-
-</div>
-
-<div align="center">
-
-[![GitHub Streak](https://github-readme-streak-stats.herokuapp.com/?user=aashish251&theme=tokyonight&hide_border=true)](https://git.io/streak-stats)
-
-</div>
-
+<table width="100%" align="center">
+  <tr>
+    <td align="center">
+      <img src="https://github-readme-stats.vercel.app/api?username=aashish251&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" width="100%" alt="GitHub Stats"/>
+    </td>
+    <td align="center">
+      <img src="https://github-readme-stats.vercel.app/api/top-langs?username=aashish251&layout=compact&theme=tokyonight&hide_border=true" width="100%" alt="Top Languages"/>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="https://github-readme-streak-stats.herokuapp.com/?user=aashish251&theme=tokyonight&hide_border=true" width="70%" alt="GitHub Streak"/>
+    </td>
+  </tr>
+</table>
 ---
 
 ## 📈 Contribution Activity
