@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="350"
+ viewBox="0 0 1120 350" role="img" aria-labelledby="title desc"
+ font-family="Segoe UI,Arial,Helvetica,sans-serif">
+<title id="title">GitHub activity and public projects</title>
+<desc id="desc">Jan 2026 – 26 Dec 2026. 97 contributions on 32 days. Longest streak of 9 days. Projects by primary language: JavaScript 7, CSS 3, Java 3, TypeScript 3, HTML 1.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2=".35"><stop stop-color="#080f25"/><stop offset="1" stop-color="#101c39"/></linearGradient>
+ <linearGradient id="bar" x2="0" y2="1"><stop stop-color="#81ffe1"/><stop offset="1" stop-color="#429ed9"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="1120" height="350" rx="18" fill="url(#bg)"/>
+<text x="34" y="46" text-anchor="start" font-size="26" font-weight="700" fill="#f1f7ff">Monthly activity</text>
+<text x="586" y="46" text-anchor="end" font-size="20" font-weight="600" fill="#81f5d6">Jan 2026 – 26 Dec 2026</text>
+<text x="34" y="107" text-anchor="start" font-size="40" font-weight="700" fill="#f1f7ff">97</text>
+<text x="34" y="136" text-anchor="start" font-size="20" font-weight="500" fill="#afc2df">Contributions</text>
+<text x="235" y="107" text-anchor="start" font-size="40" font-weight="700" fill="#f1f7ff">32</text>
+<text x="235" y="136" text-anchor="start" font-size="20" font-weight="500" fill="#afc2df">Active days</text>
+<text x="410" y="107" text-anchor="start" font-size="40" font-weight="700" fill="#f1f7ff">9</text>
+<text x="410" y="136" text-anchor="start" font-size="20" font-weight="500" fill="#afc2df">Best streak (days)</text>
+<rect x="34" y="286" width="552" height="2" rx="0" fill="#304263"/>
+<rect x="43" y="276" width="28" height="10" rx="3" fill="url(#bar)"/>
+<text x="57" y="267" text-anchor="middle" font-size="18" font-weight="600" fill="#f1f7ff">4</text>
+<text x="57" y="317" text-anchor="middle" font-size="18" font-weight="500" fill="#afc2df">Jan</text>
+<text x="103" y="277" text-anchor="middle" font-size="18" font-weight="600" fill="#839ab9">0</text>
+<text x="103" y="317" text-anchor="middle" font-size="18" font-weight="500" fill="#afc2df">Feb</text>
+<rect x="135" y="273" width="28" height="13" rx="3" fill="url(#bar)"/>
+<text x="149" y="264" text-anchor="middle" font-size="18" font-weight="600" fill="#f1f7ff">5</text>
+<text x="149" y="317" text-anchor="middle" font-size="18" font-weight="500" fill="#afc2df">Mar</text>
+<text x="195" y="277" text-anchor="middle" font-size="18" font-weight="600" fill="#839ab9">0</text>
+<text x="195" y="317" text-anchor="middle" font-size="18" font-weight="500" fill="#afc2df">Apr</text>
+<rect x="227" y="186" width="28" height="100" rx="3" fill="url(#bar)"/>
+<text x="241" y="177" text-anchor="middle" font-size="18" font-weight="600" fill="#f1f7ff">39</text>
+<text x="241" y="317" text-anchor="middle" font-size="18" font-weight="500" fill="#afc2df">May</text>
+<text x="287" y="277" text-anchor="middle" font-size="18" font-weight="600" fill="#839ab9">0</text>
+<text x="287" y="317" text-anchor="middle" font-size="18" font-weight="500" fill="#afc2df">Jun</text>
+<text x="333" y="277" text-anchor="middle" font-size="18" font-weight="600" fill="#839ab9">0</text>
+<text x="333" y="317" text-anchor="middle" font-size="18" font-weight="500" fill="#afc2df">Jul</text>
+<rect x="365" y="242" width="28" height="44" rx="3" fill="url(#bar)"/>
+<text x="379" y="233" text-anchor="middle" font-size="18" font-weight="600" fill="#f1f7ff">17</text>
+<text x="379" y="317" text-anchor="middle" font-size="18" font-weight="500" fill="#afc2df">Aug</text>
+<rect x="411" y="245" width="28" height="41" rx="3" fill="url(#bar)"/>
+<text x="425" y="236" text-anchor="middle" font-size="18" font-weight="600" fill="#f1f7ff">16</text>
+<text x="425" y="317" text-anchor="middle" font-size="18" font-weight="500" fill="#afc2df">Sep</text>
+<rect x="457" y="265" width="28" height="21" rx="3" fill="url(#bar)"/>
+<text x="471" y="256" text-anchor="middle" font-size="18" font-weight="600" fill="#f1f7ff">8</text>
+<text x="471" y="317" text-anchor="middle" font-size="18" font-weight="500" fill="#afc2df">Oct</text>
+<rect x="503" y="271" width="28" height="15" rx="3" fill="url(#bar)"/>
+<text x="517" y="262" text-anchor="middle" font-size="18" font-weight="600" fill="#f1f7ff">6</text>
+<text x="517" y="317" text-anchor="middle" font-size="18" font-weight="500" fill="#afc2df">Nov</text>
+<rect x="549" y="281" width="28" height="5" rx="3" fill="url(#bar)"/>
+<text x="563" y="272" text-anchor="middle" font-size="18" font-weight="600" fill="#f1f7ff">2</text>
+<text x="563" y="317" text-anchor="middle" font-size="18" font-weight="500" fill="#afc2df">Dec</text>
+<rect x="620" y="32" width="1" height="286" rx="5" fill="#304263"/>
+<g transform="translate(620 0)">
+<text x="34" y="46" text-anchor="start" font-size="26" font-weight="700" fill="#f1f7ff">Projects by primary language</text>
+<text x="34" y="80" text-anchor="start" font-size="19" font-weight="500" fill="#afc2df">Public repos with a language, excluding forks</text>
+<text x="34" y="127" text-anchor="start" font-size="20" font-weight="500" fill="#f1f7ff">JavaScript</text>
+<rect x="199" y="113" width="222" height="13" rx="5" fill="#233453"/>
+<rect x="199" y="113" width="222" height="13" rx="5" fill="#81f5d6"/>
+<text x="466" y="127" text-anchor="end" font-size="20" font-weight="700" fill="#81f5d6">7</text>
+<text x="34" y="173" text-anchor="start" font-size="20" font-weight="500" fill="#f1f7ff">CSS</text>
+<rect x="199" y="159" width="222" height="13" rx="5" fill="#233453"/>
+<rect x="199" y="159" width="95" height="13" rx="5" fill="#7ac3ff"/>
+<text x="466" y="173" text-anchor="end" font-size="20" font-weight="700" fill="#7ac3ff">3</text>
+<text x="34" y="219" text-anchor="start" font-size="20" font-weight="500" fill="#f1f7ff">Java</text>
+<rect x="199" y="205" width="222" height="13" rx="5" fill="#233453"/>
+<rect x="199" y="205" width="95" height="13" rx="5" fill="#ae9bff"/>
+<text x="466" y="219" text-anchor="end" font-size="20" font-weight="700" fill="#ae9bff">3</text>
+<text x="34" y="265" text-anchor="start" font-size="20" font-weight="500" fill="#f1f7ff">TypeScript</text>
+<rect x="199" y="251" width="222" height="13" rx="5" fill="#233453"/>
+<rect x="199" y="251" width="95" height="13" rx="5" fill="#ffb681"/>
+<text x="466" y="265" text-anchor="end" font-size="20" font-weight="700" fill="#ffb681">3</text>
+<text x="34" y="311" text-anchor="start" font-size="20" font-weight="500" fill="#f1f7ff">HTML</text>
+<rect x="199" y="297" width="222" height="13" rx="5" fill="#233453"/>
+<rect x="199" y="297" width="32" height="13" rx="5" fill="#f398c6"/>
+<text x="466" y="311" text-anchor="end" font-size="20" font-weight="700" fill="#f398c6">1</text>
+</g></svg>
