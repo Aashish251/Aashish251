@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
+from calendar_grid import public_calendar
 from cards import streaks, trophies, streak_lengths
 from snake import snake
 
@@ -87,24 +88,15 @@ def collect(login, today):
     return days, projects, languages
 
 
-def monthly(days, languages, today):
-    months = [today.replace(day=1)]
-    for _ in range(11):
-        months.insert(0, (months[0] - timedelta(days=1)).replace(day=1))
-    counts = dict.fromkeys(months, 0)
-    active = best = streak = 0
-    current = months[0]
-    while current <= today:
-        value = days.get(current, 0)
-        counts[current.replace(day=1)] += value
-        active += value > 0
-        streak = streak + 1 if value else 0
-        best = max(best, streak)
-        current += timedelta(days=1)
+def monthly(days, languages):
+    # Include both boundary months, even when they have the same name.
+    counts = Counter()
+    for d in sorted(days):
+        counts[d.replace(day=1)] += days[d]
     ranked = sorted(languages.items(), key=lambda entry: (-entry[1], entry[0]))
     if len(ranked) > 5:
         ranked = ranked[:4] + [("Other", sum(n for _, n in ranked[4:]))]
-    return counts, active, best, ranked
+    return counts, sum(n > 0 for n in days.values()), max(days.values()), ranked
 
 
 
@@ -118,13 +110,12 @@ def rect(x, y, width, height, fill, radius=5):
             f'rx="{radius}" fill="{fill}"/>')
 
 
-def draw(stats, today, mobile):
-    counts, active, best, languages = stats
+def draw(stats, first, today, mobile):
+    counts, active, busiest, languages = stats
     width, height = (620, 700) if mobile else (1120, 350)
-    first = next(iter(counts))
-    period = f"{first:%b %Y} – {today.day} {today:%b %Y}"
+    period = f"{first.day} {first:%b %Y} – {today.day} {today:%b %Y}"
     total = sum(counts.values())
-    summary = f"{period}. {total} contributions on {active} days. Longest streak of {best} days."
+    summary = f"{period}. {total} contributions on {active} days. Busiest day had {busiest}."
     details = ", ".join(f"{name} {n}" for name, n in languages)
     svg = [f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}"
  viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc"
@@ -141,13 +132,13 @@ def draw(stats, today, mobile):
     add(label(34, 46, "Monthly activity", 26, white, 700))
     add(label(586, 46, period, 20, mint, 600, "end"))
     for x, n, caption in [(34, total, "Contributions"), (235, active, "Active days"),
-                          (410, best, "Best streak (days)")]:
+                          (410, busiest, "Most in a day")]:
         add(label(x, 107, f"{n:,}", 40, white, 700))
         add(label(x, 136, caption))
     add(rect(34, 286, 552, 2, "#304263", 0))
     peak = max(max(counts.values()), 1)
     for i, (month, count) in enumerate(counts.items()):
-        x = 57 + i * 46
+        x = round(34 + (i + 0.5) * 552 / len(counts))
         bar_height = max(4, round(count * 100 / peak)) if count else 0
         if bar_height:
             add(rect(x - 14, 286 - bar_height, 28, bar_height, "url(#bar)", 3))
@@ -179,15 +170,18 @@ def draw(stats, today, mobile):
     return result
 
 
-def render(days, projects, languages, today):
-    stats = monthly(days, languages, today)
+def render(history, projects, languages, today, days, levels):
+    # Only lifetime trophies need older activity. Use the public grid's
+    # counts for dates covered by both sources, never a sum of both.
+    lifetime = {**history, **days}
+    stats = monthly(days, languages)
     cards = {}
     for small in (False, True):
         suffix = "-mobile.svg" if small else ".svg"
-        cards["activity" + suffix] = draw(stats, today, small)
+        cards["activity" + suffix] = draw(stats, min(days), today, small)
         cards["streak" + suffix] = streaks(days, today, small)
-        cards["trophies" + suffix] = trophies(days, projects, languages, small)
-        cards["snake" + suffix] = snake(days, today, small)
+        cards["trophies" + suffix] = trophies(lifetime, projects, languages, small)
+        cards["snake" + suffix] = snake(days, levels, small)
     for svg in cards.values():
         ElementTree.fromstring(svg)
     return cards
@@ -196,12 +190,13 @@ def render(days, projects, languages, today):
 def main():
     today = datetime.now(timezone.utc).date()
     login = os.getenv("GITHUB_REPOSITORY_OWNER", "Aashish251")
-    days, projects, languages = collect(login, today)
-    cards = render(days, projects, languages, today)
+    history, projects, languages = collect(login, today)
+    days, levels = public_calendar(login, today)
+    cards = render(history, projects, languages, today, days, levels)
     for name, svg in cards.items():
         (ASSETS / name).write_text(svg, encoding="utf-8", newline="\n")
     current, best = streak_lengths(days, today)
-    print(f"{today} · {sum(days.values())} contributions · {projects} public projects")
+    print(f"{min(days)} to {today} · {sum(days.values())} public calendar contributions · {len(days)} days")
     print(f"Current streak {current[0]} · Best {best[0]} days · Rendered {len(cards)} SVGs")
 
 

@@ -60,9 +60,8 @@ def day_count(count):
 def streaks(days, today, mobile):
     current, best = streak_lengths(days, today)
     total = sum(days.values())
-    start = min((d for d, count in days.items() if count), default=today)
-    period = f"{start:%b %Y} – {today:%b %Y}"
-    summary = (f"{total:,} contributions since {start:%B %Y}. Current streak of "
+    period = "in the last year"
+    summary = (f"{total:,} contributions on GitHub's public calendar in the last year. Current streak of "
                f"{day_count(current[0])}. Longest streak of {day_count(best[0])}, "
                f"{interval(*best[1:])}.")
     w, h = (620, 425) if mobile else (1120, 254)
@@ -91,7 +90,7 @@ def streaks(days, today, mobile):
         pieces.append('<path d="M364 56V198M756 56V198" stroke="#344561"/>')
     y = 324 if mobile else 112
     for x, count, caption, dates in [
-        (155 if mobile else 182, f"{total:,}", "Total contributions", period),
+        (155 if mobile else 182, f"{total:,}", "Contributions", period),
         (465 if mobile else 938, day_count(best[0]),
          "Longest streak", interval(*best[1:])),
     ]:

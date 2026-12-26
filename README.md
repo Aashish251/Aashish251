@@ -74,12 +74,12 @@ A React and Node.js app for managing medical staff and duty rosters. The schedul
 
 <picture>
   <source media="(max-width: 600px)" srcset="./assets/streak-mobile.svg">
-  <img src="./assets/streak.svg" width="100%" alt="GitHub streak stats including total contributions, current streak and all-time longest streak">
+  <img src="./assets/streak.svg" width="100%" alt="GitHub contributions, current streak and longest streak in the last year">
 </picture>
 
 <picture>
   <source media="(max-width: 600px)" srcset="./assets/activity-mobile.svg">
-  <img src="./assets/activity.svg" width="100%" alt="Monthly GitHub contributions, active days, longest streak and public projects by primary language">
+  <img src="./assets/activity.svg" width="100%" alt="Monthly GitHub contributions, active days, busiest day and public projects by primary language">
 </picture>
 
 ### GitHub trophies
@@ -93,21 +93,21 @@ A React and Node.js app for managing medical staff and duty rosters. The schedul
 
 <picture>
   <source media="(max-width: 600px)" srcset="./assets/snake-mobile.svg">
-  <img src="./assets/snake.svg" width="100%" alt="An animated snake collects the days I contributed to GitHub over the last 52 weeks">
+  <img src="./assets/snake.svg" width="100%" alt="A snake visits active dates on the same contribution calendar shown below my pinned repositories">
 </picture>
 
 <details>
 <summary>How I count streaks and trophies</summary>
 
-I use the contribution days visible on my GitHub calendar. A streak counts consecutive days, and yesterday’s streak stays current until today ends. The streak card covers my full history. The monthly chart shows the last 12 calendar months, including this month.
+The streak card, monthly chart and snake use the same dates as my public GitHub contribution calendar, including partial months at both ends. A green square represents one active day. Its shade shows how many contributions I made. A streak counts consecutive active days and stays current through the end of the next day.
 
-These trophies mark personal milestones. The first two count contributions and active days. The other two count public repositories I own and their distinct primary languages, excluding forks.
+The trophies mark lifetime milestones. The first two count contributions and active days. The other two count public repositories I own and their distinct primary languages, excluding forks.
 
 </details>
 
 <!-- Maintainer notes
 Keep README.md, assets/, scripts/ and .github/ together at the root of Aashish251/Aashish251.
-GitHub Actions regenerates the graphics daily at 03:17 UTC. For an immediate refresh, open Actions, choose
+GitHub Actions checks the graphics every six hours. For an immediate refresh, open Actions, choose
 "Refresh profile charts" and select "Run workflow" on main. The workflow uses the
 built-in token to commit only generated graphics. A failed run leaves the last graphics in place.
 -->

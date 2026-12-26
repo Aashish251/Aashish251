@@ -5,8 +5,9 @@ import unittest
 from unittest.mock import patch
 
 import activity
+from calendar_grid import CalendarParser
 from cards import milestone, streak_lengths
-from snake import PITCH, layout
+from snake import PITCH, layout, COLORS
 
 
 class ProfileTests(unittest.TestCase):
@@ -38,18 +39,53 @@ class ProfileTests(unittest.TestCase):
             for stride in [1, 2, 11, 49, 365]:
                 for weekday in range(7):
                     today = date(2026, 1, 1)+timedelta(days=weekday)
-                    days = {today-timedelta(days=n): 1 for n in range(0, 364, stride)}
-                    _, _, tiles, _, route = layout(days, today, mobile)
+                    size = 365 + (today.weekday()+1)%7
+                    days = {today-timedelta(days=n): int(n%stride==0) for n in range(size)}
+                    _, _, tiles, _, route = layout(days, mobile)
+                    self.assertEqual(set(tiles.values()), set(days))
+                    self.assertEqual(len(tiles), len(days))
                     self.assertEqual(len(route), len(set(route)))
-                    self.assertTrue({pt for pt, n in tiles.items() if n}.issubset(set(route)))
+                    self.assertTrue({pt for pt,d in tiles.items() if days[d]}.issubset(set(route)))
                     for (x,y), (xx,yy) in zip(route, route[1:]):
                         self.assertEqual(abs(x-xx)+abs(y-yy), PITCH)
 
     def test_empty_calendar_and_escaped_labels(self):
-        svgs = activity.render({}, 0, Counter({"C<&":1}), date(2025, 1, 1))
+        today = date(2025, 1, 1)
+        days = {today-timedelta(days=n): 0 for n in range(368)}
+        svgs = activity.render({}, 0, Counter({"C<&":1}), today, days, days)
         self.assertEqual(len(svgs), 8)
         self.assertIn("C&lt;&amp;", svgs["activity.svg"])
         self.assertIn("prefers-reduced-motion", svgs["snake-mobile.svg"])
+
+    def test_grid_and_totals_have_the_same_boundaries(self):
+        start = date(2025,12,21)
+        today = date(2026,12,26)
+        grid = CalendarParser()
+        grid.feed('<h2 id="js-contribution-activity-description">5 contributions in the last year</h2>')
+        for i in range(371):
+            dt = start+timedelta(days=i)
+            n = {0:2, 369:1, 370:2}.get(i,0)
+            level = 0 if n==0 else 3
+            grid.feed(f'<td id="t{i}" data-date="{dt}" data-level="{level}"></td>'
+                      f'<tool-tip for="t{i}">{n or "No"} contributions on day {i}</tool-tip>')
+        days, levels = grid.calendar(today)
+        svgs = activity.render({start:25}, 0, Counter(), today, days, levels)
+        self.assertEqual(len(activity.monthly(days, Counter())[0]),13)
+        for size in ("", "-mobile"):
+            for name in ("streak", "activity", "snake"):
+                self.assertIn("5 contributions", svgs[f"{name}{size}.svg"])
+            snake = svgs[f"snake{size}.svg"]
+            self.assertEqual(snake.count('id="day-'), 371)
+            self.assertIn('id="day-2025-12-21"', snake)
+            self.assertIn('id="day-2026-12-26"', snake)
+            self.assertIn(COLORS[3], snake.split('id="day-2025-12-21"')[1].split('/>')[0])
+            self.assertNotIn('{opacity:0}', snake)
+        grid.title = "6 contributions in the last year"
+        with self.assertRaisesRegex(ValueError, "disagree"):
+            grid.calendar(today)
+        del grid.cells[start+timedelta(days=1)]
+        with self.assertRaisesRegex(ValueError, "Missing dates"):
+            grid.calendar(today)
 
     def test_missing_dates_fail_before_writing(self):
         user = {"createdAt": "2025-01-01", "contributionsCollection": {"contributionYears": [2025]},

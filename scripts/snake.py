@@ -1,11 +1,11 @@
-"""Generate a looping SVG snake on the latest 52 GitHub calendar columns."""
+"""Animate GitHub's public calendar without clearing the contribution grid."""
 from datetime import timedelta
 from math import atan2, degrees, sin
 
 from cards import frame, text
 
 PITCH = 20
-COLORS = ("#233452", "#207681", "#2ab7ab", "#54ddbf", "#a0ffda")
+COLORS = ("#202d41", "#0e4429", "#006d32", "#26a641", "#39d353")
 
 
 def column_walk(columns):
@@ -34,38 +34,39 @@ def column_walk(columns):
     return min(paths.values())[1]
 
 
-def layout(days, today, mobile):
-    count = 26 if mobile else 52
-    width, height = (600, 462) if mobile else (1120, 222)
-    first = today - timedelta(days=51*7 + (today.weekday()+1)%7)
+def layout(days, mobile):
+    first, today = min(days), max(days)
+    weeks = (today-first).days//7 + 1
+    strips = 2 if mobile else 1
+    count = (weeks + strips - 1)//strips
+    width, height = 120 + count*PITCH, 260 + (strips-1)*240
     tiles, months, route = {}, [], []
-    for section in range(52//count):
+    for section in range(strips):
         offset = section*240
         columns = []
         last_label = -4
         for x in range(count):
             sunday = first + timedelta(weeks=section*count+x)
-            px = 50+x*PITCH
-            if sunday.day <= 7 and x-last_label >= 3 and sunday <= today:
+            px = 90+x*PITCH
+            if (sunday.day <= 7 or x == 0) and x-last_label >= 2 and sunday <= today:
                 months.append((px, 32+offset, sunday.strftime("%b")))
                 last_label = x
             active = []
             for row in range(7):
                 d = sunday+timedelta(days=row)
-                n = days.get(d, 0)
                 if d <= today:
-                    tiles[px, 60+PITCH*row+offset] = n
-                if d <= today and n:
-                    active.append(row)
+                    tiles[px, 60+PITCH*row+offset] = d
+                    if days[d]:
+                        active.append(row)
             columns.append(active)
-        segment = [(50+x*PITCH, 60+y*PITCH+offset) for x,y in column_walk(columns)]
+        segment = [(90+x*PITCH, 60+y*PITCH+offset) for x,y in column_walk(columns)]
         if section:
             # Return between the two calendar strips on narrow screens.
             route.extend([(width-30,y) for y in range(route[-1][1], 221, PITCH)])
-            route.extend([(x,220) for x in range(width-50, 29, -PITCH)])
-            route.extend([(30,y) for y in range(240, segment[0][1]+1, PITCH)])
+            route.extend([(x,220) for x in range(width-50, 69, -PITCH)])
+            route.extend([(70,y) for y in range(240, segment[0][1]+1, PITCH)])
         else:
-            route.extend([(x,segment[0][1]) for x in range(-110,50,PITCH)])
+            route.extend([(x,segment[0][1]) for x in range(-110,90,PITCH)])
         route.extend(segment)
     route.extend([(x,route[-1][1]) for x in range(width-30,width+310,PITCH)])
     return width, height, tiles, months, route
@@ -95,11 +96,12 @@ def segment(index):
 <g fill="white"><circle cx="6" cy="-6" r="1"/><circle cx="6" cy="4" r="1"/></g>"""
 
 
-def snake(days, today, mobile):
-    w,h,tiles,months,route = layout(days,today,mobile)
-    description = ("A golden snake follows 52 weeks of GitHub activity through "
-                   f"{today:%b %d, %Y}. {sum(n>0 for n in tiles.values())} active days. "
-                   "Brighter squares represent more contributions.")
+def snake(days, levels, mobile):
+    w,h,tiles,months,route = layout(days,mobile)
+    total = f"{sum(days.values()):,} contributions in the last year"
+    description = (f"{total}. {min(days)} through {max(days)}. "
+                   f"{sum(n>0 for n in days.values())} active days. "
+                   "The snake highlights active dates without erasing them.")
     svg = [frame(w,h,"Contribution snake",description)]
     add = svg.append
     hits = {point:i for i,point in enumerate(route)}
@@ -118,24 +120,34 @@ def snake(days, today, mobile):
     for i, ((x,y),a) in enumerate(positions):
         add(f"{100*i/steps:.4f}%{{transform:translate({x}px,{y}px) rotate({a}deg)}}")
     add("}")
-    for pos,n in tiles.items():
-        if n:
+    for pos,day in tiles.items():
+        if days[day]:
             i = hits[pos]
             t = 100*i/steps
-            add(f"@keyframes bite{i}{{0%,{t:.4f}%{{opacity:1}}"
-                f"{t+45/steps:.4f}%,{100-650/steps:.4f}%{{opacity:0}}100%{{opacity:1}}}}")
+            # Pulse the outline just ahead of the head. The original fill
+            # stays visible instead of disappearing for the rest of a loop.
+            add(f"@keyframes bite{i}{{0%,{t-250/steps:.4f}%{{stroke-opacity:0}}"
+                f"{t-100/steps:.4f}%{{stroke-opacity:1}}{t:.4f}%,100%{{stroke-opacity:0}}}}")
             add(f".d{i}{{animation:bite{i} {duration} linear {-initial*rate:.5f}s infinite}}")
     for i in range(9):
         add(f".s{i}{{animation:crawl {duration} linear {(i-initial)*rate:.5f}s infinite}}")
     add("}</style>")
     for x,y,m in months:
         add(text(x,y,m,18,"#b2c6e8",500))
-    for (x,y),n in tiles.items():
-        shape = f'<rect x="{x-8}" y="{y-8}" width="16" height="16" rx="4"'
-        add(shape + f' fill="{COLORS[0]}"/>')
-        if n:
-            level = 1+(n>=2)+(n>=4)+(n>=8)
-            add(shape + f' class="d{hits[x,y]}" fill="{COLORS[level]}"/>')
+    for offset in ([0,240] if mobile else [0]):
+        for row, label in [(1,"Mon"),(3,"Wed"),(5,"Fri")]:
+            add(text(40,66+PITCH*row+offset,label,18,"#b2c6e8",500))
+    for (x,y),day in tiles.items():
+        level = levels[day]
+        pulse = (f' class="d{hits[x,y]}" stroke="#ffe486" stroke-width="2" stroke-opacity="0"'
+                 if level else "")
+        add(f'<rect id="day-{day}" x="{x-8}" y="{y-8}" width="16" height="16" '
+            f'rx="4" fill="{COLORS[level]}"{pulse}/>')
+    add(f'<text x="26" y="{h-25}" font-size="20" font-weight="600" fill="#ebf3ff" text-anchor="start">{total}</text>')
+    add(text(w-221,h-25,"Less",18,"#b2c6e8",500))
+    for index, color in enumerate(COLORS):
+        add(f'<rect x="{w-184+index*22}" y="{h-39}" width="16" height="16" rx="4" fill="{color}"/>')
+    add(text(w-43,h-25,"More",18,"#b2c6e8",500))
     # A complete still frame when motion is disabled or CSS is unsupported.
     add('<g class="static">')
     for i in reversed(range(9)):

@@ -2,7 +2,7 @@
  viewBox="0 0 620 462" role="img" aria-labelledby="title desc"
  font-family="Segoe UI,Arial,Helvetica,sans-serif" text-anchor="middle">
 <title id="title">Personal milestones on GitHub</title>
-<desc id="desc">Contributor for 226 contributions. Consistency for 76 active days. Builder for 23 public repos. Polyglot for 6 languages</desc>
+<desc id="desc">Contributor for 369 contributions. Consistency for 130 active days. Builder for 23 public repos. Polyglot for 6 languages</desc>
 <defs>
  <linearGradient id="bg" x2="1" y2=".35"><stop stop-color="#080f25"/><stop offset="1" stop-color="#101c39"/></linearGradient>
  <path id="spark" d="M0-8Q1-1 7 0Q1 1 0 8Q-1 1-7 0Q-1-1 0-8Z"/>
@@ -57,7 +57,7 @@
 <g transform="translate(0 -10)" fill="#111c37"><path d="M-12-1L-4 7L12-10" stroke="#111c37" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
 </g>
 <text x="465" y="169" font-size="26" fill="#70efcf" font-weight="700">Consistency</text>
-<text x="465" y="203" font-size="21" fill="#f2f8ff" font-weight="500">75+ active days</text>
+<text x="465" y="203" font-size="21" fill="#f2f8ff" font-weight="500">100+ active days</text>
 <g transform="translate(155 305)">
 <defs>
  <radialGradient id="halo2"><stop stop-color="#89c8ff" stop-opacity=".23"/>
