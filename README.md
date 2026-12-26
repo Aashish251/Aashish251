@@ -1,8 +1,7 @@
-<h1 align="center">Aashish Ravidas</h1>
-<p align="center">
-  <strong>Full-stack developer based in India</strong><br>
-  <code>Java</code> &nbsp; <code>Spring Boot</code> &nbsp; <code>React</code> &nbsp; <code>Kafka</code>
-</p>
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/aurora-mobile.svg">
+  <img src="./assets/aurora.svg" alt="Aashish Ravidas · Full-stack developer based in India" width="100%">
+</picture>
 
 <p align="center">
   <a href="mailto:ashishravidas25@gmail.com"><strong>Email</strong></a> &nbsp;·&nbsp;
@@ -70,6 +69,21 @@ A React and Node.js app for managing medical staff and duty rosters. The schedul
 - Ask me about system design, data structures, REST APIs or how to split a service into smaller pieces.
 
 </details>
+
+## GitHub activity
+
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/activity-mobile.svg">
+  <img src="./assets/activity.svg" width="100%" alt="Monthly GitHub contributions, active days, longest streak and public projects by primary language">
+</picture>
+
+<!-- Maintainer notes
+Keep README.md, assets/, scripts/ and .github/ together at the root of Aashish251/Aashish251.
+The included charts work immediately. With GitHub Actions enabled, profile.yml refreshes
+them on Mondays at 03:17 UTC. For an immediate refresh, open Actions, choose
+"Refresh profile charts" and select "Run workflow" on main. The workflow uses the
+built-in token to commit only the two chart files. A failed run leaves the last charts in place.
+-->
 
 ## Elsewhere
 
