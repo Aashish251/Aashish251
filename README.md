@@ -73,16 +73,43 @@ A React and Node.js app for managing medical staff and duty rosters. The schedul
 ## GitHub activity
 
 <picture>
+  <source media="(max-width: 600px)" srcset="./assets/streak-mobile.svg">
+  <img src="./assets/streak.svg" width="100%" alt="GitHub streak stats including total contributions, current streak and all-time longest streak">
+</picture>
+
+<picture>
   <source media="(max-width: 600px)" srcset="./assets/activity-mobile.svg">
   <img src="./assets/activity.svg" width="100%" alt="Monthly GitHub contributions, active days, longest streak and public projects by primary language">
 </picture>
 
+### GitHub trophies
+
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/trophies-mobile.svg">
+  <img src="./assets/trophies.svg" width="100%" alt="Personal milestone trophies for contributions, active days, public repositories and languages">
+</picture>
+
+### Contribution snake
+
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/snake-mobile.svg">
+  <img src="./assets/snake.svg" width="100%" alt="An animated snake collects the days I contributed to GitHub over the last 52 weeks">
+</picture>
+
+<details>
+<summary>How I count streaks and trophies</summary>
+
+I use the contribution days visible on my GitHub calendar. A streak counts consecutive days, and yesterday’s streak stays current until today ends. The streak card covers my full history. The monthly chart shows the last 12 calendar months, including this month.
+
+These trophies mark personal milestones. The first two count contributions and active days. The other two count public repositories I own and their distinct primary languages, excluding forks.
+
+</details>
+
 <!-- Maintainer notes
 Keep README.md, assets/, scripts/ and .github/ together at the root of Aashish251/Aashish251.
-The included charts work immediately. With GitHub Actions enabled, profile.yml refreshes
-them on Mondays at 03:17 UTC. For an immediate refresh, open Actions, choose
+GitHub Actions regenerates the graphics daily at 03:17 UTC. For an immediate refresh, open Actions, choose
 "Refresh profile charts" and select "Run workflow" on main. The workflow uses the
-built-in token to commit only the two chart files. A failed run leaves the last charts in place.
+built-in token to commit only generated graphics. A failed run leaves the last graphics in place.
 -->
 
 ## Elsewhere

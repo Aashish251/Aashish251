@@ -5,10 +5,10 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/profile.yml"
-      - "scripts/activity.py"
+      - "scripts/*.py"
   workflow_dispatch:
   schedule:
-    - cron: "17 3 * * 1"
+    - cron: "17 3 * * *"
 
 permissions:
   contents: write
@@ -24,13 +24,15 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Read GitHub activity and generate both sizes
+      - name: Check streaks, trophy thresholds and snake paths
+        run: python3 -m unittest discover -s scripts -v
+      - name: Generate charts, streaks, trophies and snakes
         run: python3 scripts/activity.py
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Commit chart changes only
         run: |
-          git add -- assets/activity.svg assets/activity-mobile.svg
+          git add -- assets/{activity,streak,trophies,snake}{,-mobile}.svg
           if git diff --cached --quiet; then
             exit 0
           fi

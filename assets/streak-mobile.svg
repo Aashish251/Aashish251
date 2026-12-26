@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="425"
+ viewBox="0 0 620 425" role="img" aria-labelledby="title desc"
+ font-family="Segoe UI,Arial,Helvetica,sans-serif" text-anchor="middle">
+<title id="title">GitHub streak stats</title>
+<desc id="desc">224 contributions since September 2021. Current streak of 1 days. Longest streak of 9 days, May 11 – 19, 2026.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2=".35"><stop stop-color="#080f25"/><stop offset="1" stop-color="#101c39"/></linearGradient>
+ <path id="spark" d="M0-8Q1-1 7 0Q1 1 0 8Q-1 1-7 0Q-1-1 0-8Z"/>
+</defs>
+<rect width="620" height="425" rx="18" fill="url(#bg)"/>
+
+<defs>
+ <linearGradient id="flame" x1=".4" y1="0" x2=".6" y2="1">
+   <stop stop-color="#fff2b4"/><stop offset=".55" stop-color="#ffb457"/><stop offset="1" stop-color="#fd715e"/>
+ </linearGradient>
+ <radialGradient id="fire"><stop stop-color="#ff9b5b" stop-opacity=".22"/><stop offset="1" stop-color="#ff7640" stop-opacity="0"/></radialGradient>
+</defs>
+<g transform="translate(310 92)">
+ <ellipse rx="198" ry="155" fill="url(#fire)"/>
+ <circle r="70" fill="none" stroke="#ffcc89" stroke-opacity=".43" stroke-width="2" stroke-dasharray="1 7"/>
+ <path d="M-29-50A58 58 0 1 0 29-50" fill="none" stroke="url(#flame)" stroke-width="5" stroke-linecap="round"/>
+ <path fill="url(#flame)" d="M-1-81C3-72-12-68-11-57L-17-64C-26-46-15-35 0-35C16-35 27-52 14-68Q14-62 9-59Q11-75-1-81Z"/>
+ <path fill="#fff5bf" d="M0-58Q-2-54-7-49Q-12-39 0-36Q11-38 7-48L4-45Z"/>
+ <g fill="#ffce8e"><use href="#spark" x="-96" y="-11"/><use href="#spark" x="96" y="11"/>
+ <circle cx="84" cy="-20" r="2.4"/><circle cx="-85" cy="19" r="2.4"/></g>
+</g>
+<text x="310" y="118" font-size="50" fill="#f2f8ff" font-weight="700">1</text>
+<text x="310" y="198" font-size="27" fill="#ffc671" font-weight="700">Current streak</text>
+<text x="310" y="230" font-size="20" fill="#aec2df" font-weight="500">Dec 26, 2026</text>
+<path d="M32 258H588M310 284V396" stroke="#344561"/>
+<text x="155" y="324" font-size="43" fill="#f2f8ff" font-weight="700">224</text>
+<text x="155" y="363" font-size="24" fill="#84f7d6" font-weight="600">Total contributions</text>
+<text x="155" y="397" font-size="20" fill="#aec2df" font-weight="500">Sep 2021 – Dec 2026</text>
+<text x="465" y="324" font-size="43" fill="#f2f8ff" font-weight="700">9 days</text>
+<text x="465" y="363" font-size="24" fill="#84f7d6" font-weight="600">Longest streak</text>
+<text x="465" y="397" font-size="20" fill="#aec2df" font-weight="500">May 11 – 19, 2026</text>
+</svg>
