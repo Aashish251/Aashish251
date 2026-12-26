@@ -45,7 +45,7 @@ class CalendarParser(HTMLParser):
             raise ValueError("Unexpected public calendar span")
         if first + timedelta(days=len(self.cells)-1) != today:
             raise ValueError("Missing dates in the public grid")
-        days, levels = {}, {}
+        days = {}
         for day, (cell, level) in sorted(self.cells.items()):
             tip = self.tips.get(cell, "").strip()
             match = re.match(r"(No|[0-9,]+)\s+contributions?\b", tip, re.I)
@@ -55,11 +55,11 @@ class CalendarParser(HTMLParser):
             n = 0 if value.lower() == "no" else int(value)
             if bool(n) != bool(level):
                 raise ValueError(f"Inconsistent contribution level for {day}")
-            days[day], levels[day] = n, level
+            days[day] = n
         total = re.search(r"([0-9,]+)\s+contributions?\b", self.title)
         if not total or sum(days.values()) != int(total[1].replace(",", "")):
             raise ValueError("Grid and GitHub's displayed total disagree")
-        return days, levels
+        return days
 
 
 def public_calendar(login, today):

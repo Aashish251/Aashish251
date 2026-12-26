@@ -7,7 +7,6 @@ from unittest.mock import patch
 import activity
 from calendar_grid import CalendarParser
 from cards import milestone, streak_lengths
-from snake import PITCH, layout, COLORS
 
 
 class ProfileTests(unittest.TestCase):
@@ -34,28 +33,14 @@ class ProfileTests(unittest.TestCase):
         for n in range(1000):
             self.assertLessEqual(milestone(n), n)
 
-    def test_every_active_day_is_reached(self):
-        for mobile in [False, True]:
-            for stride in [1, 2, 11, 49, 365]:
-                for weekday in range(7):
-                    today = date(2026, 1, 1)+timedelta(days=weekday)
-                    size = 365 + (today.weekday()+1)%7
-                    days = {today-timedelta(days=n): int(n%stride==0) for n in range(size)}
-                    _, _, tiles, _, route = layout(days, mobile)
-                    self.assertEqual(set(tiles.values()), set(days))
-                    self.assertEqual(len(tiles), len(days))
-                    self.assertEqual(len(route), len(set(route)))
-                    self.assertTrue({pt for pt,d in tiles.items() if days[d]}.issubset(set(route)))
-                    for (x,y), (xx,yy) in zip(route, route[1:]):
-                        self.assertEqual(abs(x-xx)+abs(y-yy), PITCH)
-
     def test_empty_calendar_and_escaped_labels(self):
         today = date(2025, 1, 1)
         days = {today-timedelta(days=n): 0 for n in range(368)}
-        svgs = activity.render({}, 0, Counter({"C<&":1}), today, days, days)
-        self.assertEqual(len(svgs), 8)
+        svgs = activity.render({}, 0, Counter({"C<&":1}), today, days)
+        self.assertEqual(set(svgs), {kind + suffix
+                                     for kind in ("activity", "streak", "trophies")
+                                     for suffix in (".svg", "-mobile.svg")})
         self.assertIn("C&lt;&amp;", svgs["activity.svg"])
-        self.assertIn("prefers-reduced-motion", svgs["snake-mobile.svg"])
 
     def test_grid_and_totals_have_the_same_boundaries(self):
         start = date(2025,12,21)
@@ -68,18 +53,12 @@ class ProfileTests(unittest.TestCase):
             level = 0 if n==0 else 3
             grid.feed(f'<td id="t{i}" data-date="{dt}" data-level="{level}"></td>'
                       f'<tool-tip for="t{i}">{n or "No"} contributions on day {i}</tool-tip>')
-        days, levels = grid.calendar(today)
-        svgs = activity.render({start:25}, 0, Counter(), today, days, levels)
+        days = grid.calendar(today)
+        svgs = activity.render({start:25}, 0, Counter(), today, days)
         self.assertEqual(len(activity.monthly(days, Counter())[0]),13)
         for size in ("", "-mobile"):
-            for name in ("streak", "activity", "snake"):
+            for name in ("streak", "activity"):
                 self.assertIn("5 contributions", svgs[f"{name}{size}.svg"])
-            snake = svgs[f"snake{size}.svg"]
-            self.assertEqual(snake.count('id="day-'), 371)
-            self.assertIn('id="day-2025-12-21"', snake)
-            self.assertIn('id="day-2026-12-26"', snake)
-            self.assertIn(COLORS[3], snake.split('id="day-2025-12-21"')[1].split('/>')[0])
-            self.assertNotIn('{opacity:0}', snake)
         grid.title = "6 contributions in the last year"
         with self.assertRaisesRegex(ValueError, "disagree"):
             grid.calendar(today)

@@ -24,15 +24,15 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Check streaks, trophy thresholds and snake paths
+      - name: Check streaks, trophy thresholds and contribution totals
         run: python3 -m unittest discover -s scripts -v
-      - name: Generate charts, streaks, trophies and snakes
+      - name: Generate charts, streaks and trophies
         run: python3 scripts/activity.py
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Commit chart changes only
         run: |
-          git add -- assets/{activity,streak,trophies,snake}{,-mobile}.svg
+          git add -- assets/{activity,streak,trophies}{,-mobile}.svg
           if git diff --cached --quiet; then
             exit 0
           fi

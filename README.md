@@ -89,22 +89,6 @@ A React and Node.js app for managing medical staff and duty rosters. The schedul
   <img src="./assets/trophies.svg" width="100%" alt="Personal milestone trophies for contributions, active days, public repositories and languages">
 </picture>
 
-### Contribution snake
-
-<picture>
-  <source media="(max-width: 600px)" srcset="./assets/snake-mobile.svg">
-  <img src="./assets/snake.svg" width="100%" alt="A snake visits active dates on the same contribution calendar shown below my pinned repositories">
-</picture>
-
-<details>
-<summary>How I count streaks and trophies</summary>
-
-The streak card, monthly chart and snake use the same dates as my public GitHub contribution calendar, including partial months at both ends. A green square represents one active day. Its shade shows how many contributions I made. A streak counts consecutive active days and stays current through the end of the next day.
-
-The trophies mark lifetime milestones. The first two count contributions and active days. The other two count public repositories I own and their distinct primary languages, excluding forks.
-
-</details>
-
 <!-- Maintainer notes
 Keep README.md, assets/, scripts/ and .github/ together at the root of Aashish251/Aashish251.
 GitHub Actions checks the graphics every six hours. For an immediate refresh, open Actions, choose

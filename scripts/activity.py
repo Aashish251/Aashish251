@@ -10,7 +10,6 @@ from xml.etree import ElementTree
 
 from calendar_grid import public_calendar
 from cards import streaks, trophies, streak_lengths
-from snake import snake
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 PROFILE = """
@@ -170,7 +169,7 @@ def draw(stats, first, today, mobile):
     return result
 
 
-def render(history, projects, languages, today, days, levels):
+def render(history, projects, languages, today, days):
     # Only lifetime trophies need older activity. Use the public grid's
     # counts for dates covered by both sources, never a sum of both.
     lifetime = {**history, **days}
@@ -181,7 +180,6 @@ def render(history, projects, languages, today, days, levels):
         cards["activity" + suffix] = draw(stats, min(days), today, small)
         cards["streak" + suffix] = streaks(days, today, small)
         cards["trophies" + suffix] = trophies(lifetime, projects, languages, small)
-        cards["snake" + suffix] = snake(days, levels, small)
     for svg in cards.values():
         ElementTree.fromstring(svg)
     return cards
@@ -191,8 +189,8 @@ def main():
     today = datetime.now(timezone.utc).date()
     login = os.getenv("GITHUB_REPOSITORY_OWNER", "Aashish251")
     history, projects, languages = collect(login, today)
-    days, levels = public_calendar(login, today)
-    cards = render(history, projects, languages, today, days, levels)
+    days = public_calendar(login, today)
+    cards = render(history, projects, languages, today, days)
     for name, svg in cards.items():
         (ASSETS / name).write_text(svg, encoding="utf-8", newline="\n")
     current, best = streak_lengths(days, today)
