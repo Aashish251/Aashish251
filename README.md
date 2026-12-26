@@ -1,178 +1,78 @@
-[![MasterHead](https://user-images.githubusercontent.com/10498744/210012254-234538ff-d198-48aa-8964-37e6fd45d227.gif)](https://github.com/Aashish251/Aashish251)
+<h1 align="center">Aashish Ravidas</h1>
+<p align="center">
+  <strong>Full-stack developer based in India</strong><br>
+  <code>Java</code> &nbsp; <code>Spring Boot</code> &nbsp; <code>React</code> &nbsp; <code>Kafka</code>
+</p>
 
-<div align="center">
+<p align="center">
+  <a href="mailto:ashishravidas25@gmail.com"><strong>Email</strong></a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/aashish-ravidas-015447191">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Aashish251/dev-portfolio/blob/main/public/Aashish_Ravidas_Resume.pdf">Résumé</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Aashish251?tab=repositories">Repos</a>
+</p>
 
-# 👨‍💻 Aashish Ravidas
+I build Java services and React apps. I like problems where **the order of events matters**, from deciding which trade fills first to working out when a store will run out of stock.
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=00D9FF&center=true&vCenter=true&random=false&width=650&lines=Full-Stack+Developer+%F0%9F%9A%80;MERN+%7C+Spring+Boot+%7C+Microservices;Cloud+%7C+DevOps+%7C+GenAI+Engineer;Always+Learning%2C+Always+Growing+%F0%9F%8C%B1)](https://git.io/typing-svg)
+## Selected projects
 
-<img src="https://komarev.com/ghpvc/?username=aashish251&label=Profile%20Views&color=0e75b6&style=for-the-badge" alt="Profile Views" />
-&nbsp;
-<a href="https://github.com/Aashish251"><img src="https://img.shields.io/github/followers/Aashish251?label=Followers&style=for-the-badge&color=0e75b6&labelColor=1c1917" alt="GitHub Followers"/></a>
+### [Order Matching Engine](https://github.com/Aashish251/Order_Maching_Engine)
 
-</div>
+This Java engine matches buyers and sellers at the best available price. When prices tie, the earliest order wins. It publishes trades and order book updates separately.
 
----
+[`MatchingEngine.java`](https://github.com/Aashish251/Order_Maching_Engine/blob/main/ome/src/main/java/com/project/ome/engine/core/MatchingEngine.java) · [Matching tests](https://github.com/Aashish251/Order_Maching_Engine/blob/main/ome/src/test/java/com/project/ome/engine/MatchingEngineTest.java)
 
-<img align="right" alt="Coding" width="380" src="https://media.tenor.com/-UygBh3nnfEAAAAC/coding.gif"/>
+<details>
+<summary><strong>What happens when only part of an order fills?</strong></summary>
 
-## 🧑‍💼 About Me
+One of my [tests](https://github.com/Aashish251/Order_Maching_Engine/blob/main/ome/src/test/java/com/project/ome/engine/MatchingEngineTest.java) starts with an empty BTC–USD order book.
 
-```yaml
-name     : Aashish Ravidas
-location : India 🇮🇳
-role     : Full-Stack Developer
-stack    : MERN | Spring Boot | Microservices
-focus    : Cloud • DevOps • GenAI
-email    : ashishravidas25@gmail.com
-```
+| Incoming order | Trade | Remaining bid |
+| --- | --- | --- |
+| Buy 2 BTC at $65,000 | None | 2 BTC |
+| Sell 0.5 BTC at $65,000 | 0.5 BTC at $65,000 | 1.5 BTC |
 
-- 🔭 Building **scalable microservices & distributed systems**
-- ☁️ Working with **AWS, Docker, Kubernetes & CI/CD pipelines**
-- 🤖 Exploring **GenAI, LLMs, RAG & LangChain**
-- 💬 Ask me about **System Design, Java, React, Node.js**
-- 📫 Reach me at **ashishravidas25@gmail.com**
-- ⚡ Fun fact: *I debug in my dreams too*
+The buyer keeps their place in the queue. The test checks that a single trade took place and that the book still holds the remaining 1.5 BTC.
 
-<br clear="right"/>
+</details>
 
----
+### [ShopStream](https://github.com/Aashish251/shopstream)
 
-## 🌐 Connect With Me
+An e-commerce backend built with Spring Boot, WebFlux and Kafka. If a product lookup fails, the order service still returns the order so the customer can see their history.
 
-<div align="center">
+[Order service](https://github.com/Aashish251/shopstream/blob/main/order-service/src/main/java/com/hoangtien2k3/orderservice/service/impl/OrderServiceImpl.java) · [Kafka producer](https://github.com/Aashish251/shopstream/blob/main/payment-service/src/main/java/com/hoangtien2k3/paymentservice/event/EventProducer.java)
 
-[![Twitter](https://img.shields.io/badge/Twitter-%231DA1F2.svg?style=for-the-badge&logo=Twitter&logoColor=white)](https://twitter.com/im_aashish007)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/aashish-ravidas-015447191)
-[![Facebook](https://img.shields.io/badge/Facebook-%231877F2.svg?style=for-the-badge&logo=Facebook&logoColor=white)](https://fb.com/aashish.ravidas)
-[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?style=for-the-badge&logo=Instagram&logoColor=white)](https://instagram.com/im_aashish007/)
-[![Medium](https://img.shields.io/badge/Medium-12100E?style=for-the-badge&logo=medium&logoColor=white)](https://medium.com/@ashishravidas25)
-[![LeetCode](https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=LeetCode&logoColor=black)](https://leetcode.com/ashishravidas25/)
-[![GeeksForGeeks](https://img.shields.io/badge/GeeksforGeeks-298D46?style=for-the-badge&logo=geeksforgeeks&logoColor=white)](https://auth.geeksforgeeks.org/user/ashishravidas25/practice)
+### [Inventory Risk Analyzer](https://github.com/Aashish251/inventory-risk-analyzer)
 
-</div>
+A TypeScript CLI that ranks products by how urgently they need a reorder. It compares days of stock left with supplier lead time and uses older sales data for slow-moving items.
 
----
+[Risk calculation](https://github.com/Aashish251/inventory-risk-analyzer/blob/main/src/riskAnalyzer.ts) · [Sample data](https://github.com/Aashish251/inventory-risk-analyzer/tree/main/data)
 
-## 🛠️ Tech Stack
+### [SNM Medical](https://github.com/Aashish251/SNM_Medical)
 
-### 💻 Languages
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)
+A React and Node.js app for managing medical staff and duty rosters. The scheduling service checks whether a staff member is approved before adding them to a shift.
 
-### ⚙️ Backend
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
-![REST API](https://img.shields.io/badge/REST_APIs-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
+[Roster interface](https://github.com/Aashish251/SNM_Medical/blob/main/frontend/src/features/admin/admin/features/duty-chart/index.tsx) · [Scheduling service](https://github.com/Aashish251/SNM_Medical/blob/main/backend/src/services/dutyChartService.js)
 
-### 🌐 Frontend
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+## Tools I use
 
-### 🗄️ Databases
-![MySQL](https://img.shields.io/badge/MySQL-005C84?style=for-the-badge&logo=mysql&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
-![Vector DB](https://img.shields.io/badge/Vector_DBs-FF4B4B?style=for-the-badge&logo=pinecone&logoColor=white)
+| Area | Technologies |
+| --- | --- |
+| Backend | Java, Spring Boot, WebFlux, Node.js, Express |
+| Frontend | React, TypeScript, JavaScript, Tailwind CSS |
+| Data and events | PostgreSQL, MySQL, MongoDB, Redis, Kafka, WebSockets |
+| Cloud and operations | AWS, Docker, Kubernetes, GitHub Actions, Grafana, Zipkin |
 
-### 📨 Messaging & Streaming
-![Apache Kafka](https://img.shields.io/badge/Apache_Kafka-231F20?style=for-the-badge&logo=apache-kafka&logoColor=white)
-![Zookeeper](https://img.shields.io/badge/Zookeeper-E25A1C?style=for-the-badge&logo=apache&logoColor=white)
+<details>
+<summary>More tools and what I’m learning</summary>
 
-### ☁️ Cloud & DevOps
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazon-aws&logoColor=FF9900)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
-![CI/CD](https://img.shields.io/badge/CI%2FCD-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
-![Grafana](https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white)
-![Zipkin](https://img.shields.io/badge/Zipkin-FE7139?style=for-the-badge&logo=apache&logoColor=white)
+- I also work with Python, C++, HTML, CSS, Git, Linux, Postman, Firebase, Heroku and ZooKeeper.
+- I'm exploring retrieval-augmented generation with LangChain, vector databases and LLM APIs.
+- Ask me about system design, data structures, REST APIs or how to split a service into smaller pieces.
 
-### 🤖 AI / GenAI
-![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=chainlink&logoColor=white)
-![LLM APIs](https://img.shields.io/badge/LLM_APIs-412991?style=for-the-badge&logo=openai&logoColor=white)
-![RAG](https://img.shields.io/badge/RAG_Pipeline-FF6B35?style=for-the-badge&logo=openai&logoColor=white)
-![Prompt Engineering](https://img.shields.io/badge/Prompt_Engineering-8A2BE2?style=for-the-badge&logo=openai&logoColor=white)
+</details>
 
-### 🧠 Core CS
-![DSA](https://img.shields.io/badge/DSA-00B4D8?style=for-the-badge&logo=leetcode&logoColor=white)
-![OOP](https://img.shields.io/badge/OOP-FF9800?style=for-the-badge&logo=openjdk&logoColor=white)
-![LLD](https://img.shields.io/badge/LLD-6C757D?style=for-the-badge&logo=diagrams.net&logoColor=white)
-![DBMS](https://img.shields.io/badge/DBMS-336791?style=for-the-badge&logo=postgresql&logoColor=white)
-![System Design](https://img.shields.io/badge/System_Design-343A40?style=for-the-badge&logo=diagrams.net&logoColor=white)
-![Microservices](https://img.shields.io/badge/Microservices-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
+## Elsewhere
 
-### 🔧 Tools
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
-![Heroku](https://img.shields.io/badge/Heroku-430098?style=for-the-badge&logo=heroku&logoColor=white)
+[LeetCode](https://leetcode.com/u/ashishravidas25/) · [GeeksforGeeks](https://auth.geeksforgeeks.org/user/ashishravidas25/practice) · [Medium](https://medium.com/@ashishravidas25) · [X](https://x.com/im_aashish007) · [Instagram](https://www.instagram.com/im_aashish007/) · [Facebook](https://www.facebook.com/aashish.ravidas)
 
----
-
-## 🏆 GitHub Trophies
-
-<div align="center">
-
-[![trophy](https://github-profile-trophy.vercel.app/?username=Aashish251&theme=tokyonight&no-frame=true&row=1&column=7&margin-w=10)](https://github.com/ryo-ma/github-profile-trophy)
-
-</div>
-
----
-
-## 📊 GitHub Statistics
-
-<table width="100%" align="center">
-  <tr>
-    <td align="center">
-      <img src="https://github-readme-stats.vercel.app/api?username=aashish251&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" width="100%" alt="GitHub Stats"/>
-    </td>
-    <td align="center">
-      <img src="https://github-readme-stats.vercel.app/api/top-langs?username=aashish251&layout=compact&theme=tokyonight&hide_border=true" width="100%" alt="Top Languages"/>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center">
-      <img src="https://github-readme-streak-stats.herokuapp.com/?user=aashish251&theme=tokyonight&hide_border=true" width="70%" alt="GitHub Streak"/>
-    </td>
-  </tr>
-</table>
----
-
-## 📈 Contribution Activity
-
-<div align="center">
-
-[![Aashish's Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=Aashish251&theme=tokyo-night&hide_border=true&area=true)](https://github.com/ashutosh00710/github-readme-activity-graph)
-
-</div>
-
----
-
-<div align="center">
-
-### 💭 Dev Quote of the Day
-![Quote](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight)
-
-</div>
-
----
-
-<div align="center">
-
-### 🤝 Let's Build Something Amazing Together!
-
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ashishravidas25@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/aashish-ravidas-015447191)
-
-*"First, solve the problem. Then, write the code." — John Johnson*
-
-</div>
+Want to talk about a project? [ashishravidas25@gmail.com](mailto:ashishravidas25@gmail.com)
