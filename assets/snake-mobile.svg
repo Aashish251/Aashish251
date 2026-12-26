@@ -684,7 +684,7 @@
 <rect x="542" y="372" width="16" height="16" rx="4" fill="#233452"/>
 <rect x="542" y="392" width="16" height="16" rx="4" fill="#233452"/>
 <rect x="542" y="412" width="16" height="16" rx="4" fill="#233452"/>
-<rect x="542" y="412" width="16" height="16" rx="4" class="d161" fill="#54ddbf"/>
+<rect x="542" y="412" width="16" height="16" rx="4" class="d161" fill="#a0ffda"/>
 <g class="static">
 <g transform="translate(90 140) rotate(0)"><circle r="5" fill="#5853b1"/></g>
 <g transform="translate(110 140) rotate(0)"><circle r="6.5" fill="#746ee0"/></g>
