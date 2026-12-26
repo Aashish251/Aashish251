@@ -19,6 +19,7 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(streak_lengths(days, today)[0][0], 4)
         self.assertEqual(streak_lengths(days, today)[1][0], 4)
         self.assertEqual(streak_lengths({}, today)[0][0], 0)
+        self.assertIn("Current streak of 1 day.", activity.streaks({today: 1}, today, False))
 
     def test_leap_day(self):
         end = date(2024, 3, 1)

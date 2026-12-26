@@ -53,13 +53,18 @@ def text(x, y, value, size, color=WHITE, weight=600):
             f'font-weight="{weight}">{escape(str(value))}</text>')
 
 
+def day_count(count):
+    return f"{count} day" + ("" if count == 1 else "s")
+
+
 def streaks(days, today, mobile):
     current, best = streak_lengths(days, today)
     total = sum(days.values())
     start = min((d for d, count in days.items() if count), default=today)
     period = f"{start:%b %Y} – {today:%b %Y}"
-    summary = (f"{total:,} contributions since {start:%B %Y}. Current streak of {current[0]} "
-               f"days. Longest streak of {best[0]} days, {interval(*best[1:])}.")
+    summary = (f"{total:,} contributions since {start:%B %Y}. Current streak of "
+               f"{day_count(current[0])}. Longest streak of {day_count(best[0])}, "
+               f"{interval(*best[1:])}.")
     w, h = (620, 425) if mobile else (1120, 254)
     mid = w//2
     pieces = [frame(w, h, "GitHub streak stats", summary), f"""
@@ -87,7 +92,7 @@ def streaks(days, today, mobile):
     y = 324 if mobile else 112
     for x, count, caption, dates in [
         (155 if mobile else 182, f"{total:,}", "Total contributions", period),
-        (465 if mobile else 938, f"{best[0]} day" + ("" if best[0] == 1 else "s"),
+        (465 if mobile else 938, day_count(best[0]),
          "Longest streak", interval(*best[1:])),
     ]:
         pieces.extend([text(x, y, count, 43 if mobile else 51, WHITE, 700),
