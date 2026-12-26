@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import activity
 from calendar_grid import CalendarParser
-from cards import milestone, streak_lengths
+from cards import streak_lengths
 
 
 class ProfileTests(unittest.TestCase):
@@ -28,17 +28,12 @@ class ProfileTests(unittest.TestCase):
         del days[date(2024, 2, 29)]
         self.assertEqual(streak_lengths(days, end)[1][0], 1)
 
-    def test_thresholds(self):
-        self.assertEqual([milestone(n) for n in [0, 1, 5, 22, 76, 225]], [0, 1, 5, 20, 75, 200])
-        for n in range(1000):
-            self.assertLessEqual(milestone(n), n)
-
     def test_empty_calendar_and_escaped_labels(self):
         today = date(2025, 1, 1)
         days = {today-timedelta(days=n): 0 for n in range(368)}
-        svgs = activity.render({}, 0, Counter({"C<&":1}), today, days)
+        svgs = activity.render(Counter({"C<&": 1}), today, days)
         self.assertEqual(set(svgs), {kind + suffix
-                                     for kind in ("activity", "streak", "trophies")
+                                     for kind in ("activity", "streak")
                                      for suffix in (".svg", "-mobile.svg")})
         self.assertIn("C&lt;&amp;", svgs["activity.svg"])
 
@@ -54,7 +49,7 @@ class ProfileTests(unittest.TestCase):
             grid.feed(f'<td id="t{i}" data-date="{dt}" data-level="{level}"></td>'
                       f'<tool-tip for="t{i}">{n or "No"} contributions on day {i}</tool-tip>')
         days = grid.calendar(today)
-        svgs = activity.render({start:25}, 0, Counter(), today, days)
+        svgs = activity.render(Counter(), today, days)
         self.assertEqual(len(activity.monthly(days, Counter())[0]),13)
         for size in ("", "-mobile"):
             for name in ("streak", "activity"):
@@ -66,13 +61,17 @@ class ProfileTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Missing dates"):
             grid.calendar(today)
 
-    def test_missing_dates_fail_before_writing(self):
-        user = {"createdAt": "2025-01-01", "contributionsCollection": {"contributionYears": [2025]},
-                "repositories": {"nodes": [], "pageInfo": {"hasNextPage": False}}}
-        calendar = {"contributionsCollection": {"contributionCalendar": {"weeks": []}}}
-        with patch.object(activity, "github", side_effect=[user, calendar]):
-            with self.assertRaisesRegex(ValueError, "Incomplete GitHub calendar"):
-                activity.collect("example", date(2025, 1, 2))
+    def test_languages_across_pages(self):
+        java = {"primaryLanguage": {"name": "Java"}}
+        first = {"repositories": {"nodes": [java, {"primaryLanguage": None}],
+                                  "pageInfo": {"hasNextPage": True, "endCursor": "next"}}}
+        last = {"repositories": {"nodes": [java], "pageInfo": {"hasNextPage": False}}}
+        with patch.object(activity, "github", side_effect=[first, last]) as github:
+            self.assertEqual(activity.collect_languages("example"), Counter({"Java": 2}))
+            github.assert_called_with(activity.PROFILE, login="example", after="next")
+        with patch.object(activity, "github", return_value=first):
+            with self.assertRaisesRegex(ValueError, "Invalid pagination cursor"):
+                activity.collect_languages("example")
 
 
 if __name__ == "__main__":

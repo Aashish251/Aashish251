@@ -1,4 +1,4 @@
-"""GitHub streaks and personal milestone trophies made from calendar data."""
+"""GitHub streaks from the public contribution calendar."""
 from datetime import timedelta
 from html import escape
 
@@ -98,65 +98,3 @@ def streaks(days, today, mobile):
                        text(x, y+39, caption, 24 if mobile else 26, MINT),
                        text(x, y+73, dates, 18 if len(dates)>22 else 20, MUTED, 500)])
     return "\n".join(pieces) + "\n</svg>\n"
-
-
-def milestone(value):
-    """Round down to the most recent 1, 2, 5 or 7.5 milestone at each scale."""
-    if value < 1:
-        return 0
-    unit = 10 ** (len(str(value))-1)
-    return max(v for v in [unit, 2*unit, 5*unit, 75*unit//10] if v <= value)
-
-
-def cup(index, x, y, colors, symbol):
-    light, main, shade = colors
-    return f"""<g transform="translate({x} {y})">
-<defs>
- <radialGradient id="halo{index}"><stop stop-color="{main}" stop-opacity=".23"/>
- <stop offset="1" stop-color="{main}" stop-opacity="0"/></radialGradient>
- <linearGradient id="metal{index}" x2=".92" y2=".46">
- <stop stop-color="{shade}"/><stop offset=".30" stop-color="{light}"/>
- <stop offset=".56" stop-color="{main}"/><stop offset="1" stop-color="{shade}"/></linearGradient>
-</defs>
-<ellipse rx="133" ry="96" fill="url(#halo{index})"/>
-<g fill="{light}"><use href="#spark" x="-81" y="-18"/><use href="#spark" x="70" y="-41"/>
- <circle cx="-66" cy="-39" r="2"/><circle cx="80" cy="-8" r="2.3"/></g>
-<g stroke="{main}" stroke-linecap="round" stroke-width="6" fill="none">
- <path d="M-32-26H-57Q-56 6-24 9M32-26H57Q56 6 24 9"/>
-</g>
-<path d="M-7 12H7L10 34H-10Z" fill="url(#metal{index})"/>
-<path d="M-39-36H39C36-3 29 21 0 21C-29 21-36-3-39-36Z" fill="url(#metal{index})"/>
-<path d="M-30-31Q-28-1-14 9Q-23-7-22-31" fill="{light}" opacity=".74"/>
-<rect x="-43" y="-42" width="86" height="9" rx="4" fill="{light}"/>
-<rect x="-24" y="31" width="48" height="7" rx="3" fill="{main}"/>
-<rect x="-33" y="38" width="66" height="14" rx="4" fill="url(#metal{index})"/>
-<path d="M-35 52H35" stroke="{light}" stroke-linecap="round" stroke-width="4"/>
-<g transform="translate(0 -10)" fill="#111c37">{symbol}</g>
-</g>"""
-
-
-def trophies(days, projects, languages, mobile):
-    star = '<path d="M0-16L5-6L16-5L8 3L10 14L0 9L-10 14L-8 3L-16-5L-5-6Z"/>'
-    tick = '<path d="M-12-1L-4 7L12-10" stroke="#111c37" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
-    cube = '<path d="M0-14L14-7L0 0L-14-7ZM-14-4L-2 2V15L-14 8ZM14-4L2 2V15L14 8Z"/>'
-    code = '<path d="M-8-7L-16 0L-8 7M8-7L16 0L8 7M3-11L-3 11" fill="none" stroke="#111c37" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
-    items = [
-        ("Contributor", sum(days.values()), "contributions", ("#fff4bf","#ffca60","#ca6c34"), star),
-        ("Consistency", sum(n > 0 for n in days.values()), "active days", ("#c3fff1","#70efcf","#199eaa"), tick),
-        ("Builder", projects, "public repos", ("#d6f1ff","#89c8ff","#4375db"), cube),
-        ("Polyglot", len(languages), "languages", ("#f2ddff","#c2a4ff","#7755cd"), code),
-    ]
-    width, height = (620,462) if mobile else (1120,234)
-    columns = 2 if mobile else 4
-    description = ". ".join(f"{name} for {v} {label}" for name,v,label,_,_ in items)
-    parts = [frame(width, height, "Personal milestones on GitHub", description)]
-    for i, (name, value, label, colors, symbol) in enumerate(items):
-        x, y = int((i%columns+.5)*width/columns), (i//columns)*230
-        if value:
-            parts.append(cup(i, x, y+75, colors, symbol))
-        else:
-            parts.append(text(x, y+94, "–", 48, MUTED))
-        parts.append(text(x, y+169, name, 26, colors[1], 700))
-        caption = f"{milestone(value):,}+ {label}" if value else "Not earned yet"
-        parts.append(text(x, y+203, caption, 21, WHITE, 500))
-    return "\n".join(parts) + "\n</svg>\n"

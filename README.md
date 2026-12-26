@@ -82,13 +82,6 @@ A React and Node.js app for managing medical staff and duty rosters. The schedul
   <img src="./assets/activity.svg" width="100%" alt="Monthly GitHub contributions, active days, busiest day and public projects by primary language">
 </picture>
 
-### GitHub trophies
-
-<picture>
-  <source media="(max-width: 600px)" srcset="./assets/trophies-mobile.svg">
-  <img src="./assets/trophies.svg" width="100%" alt="Personal milestone trophies for contributions, active days, public repositories and languages">
-</picture>
-
 <!-- Maintainer notes
 Keep README.md, assets/, scripts/ and .github/ together at the root of Aashish251/Aashish251.
 GitHub Actions checks the graphics every six hours. For an immediate refresh, open Actions, choose

@@ -2,34 +2,23 @@
 import json
 import os
 from collections import Counter
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
 from calendar_grid import public_calendar
-from cards import streaks, trophies, streak_lengths
+from cards import streaks, streak_lengths
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 PROFILE = """
 query Profile($login: String!, $after: String) {
   user(login: $login) {
-    createdAt
-    contributionsCollection { contributionYears }
     repositories(first:100, after:$after, ownerAffiliations:[OWNER],
                  privacy:PUBLIC, isFork:false) {
       nodes { primaryLanguage { name } }
       pageInfo { hasNextPage endCursor }
-    }
-  }
-}
-"""
-CALENDAR = """
-query Calendar($login:String!, $start:DateTime!, $end:DateTime!) {
-  user(login:$login) {
-    contributionsCollection(from:$start, to:$end) {
-      contributionCalendar { weeks { contributionDays { date contributionCount } } }
     }
   }
 }
@@ -48,43 +37,19 @@ def github(query, **variables):
     return data["data"]["user"]
 
 
-def collect(login, today):
-    cursor, languages, projects = None, Counter(), 0
+def collect_languages(login):
+    cursor, languages = None, Counter()
     while True:
         user = github(PROFILE, login=login, after=cursor)
         repos = user["repositories"]
-        projects += len(repos["nodes"])
         languages.update(r["primaryLanguage"]["name"] for r in repos["nodes"]
                          if r["primaryLanguage"])
         page = repos["pageInfo"]
         if not page["hasNextPage"]:
-            break
+            return languages
         if not page["endCursor"] or cursor == page["endCursor"]:
             raise ValueError("Invalid pagination cursor")
         cursor = page["endCursor"]
-
-    # GitHub limits each collection to a year. Keep a single uninterrupted
-    # calendar so a streak can cross December 31 and leap days.
-    joined = date.fromisoformat(user["createdAt"][:10])
-    first_year = min([joined.year] + user["contributionsCollection"]["contributionYears"])
-    days = {}
-    for year in range(first_year, today.year + 1):
-        first = date(year, 1, 1)
-        last = min(today, date(year, 12, 31))
-        result = github(CALENDAR, login=login, start=f"{first}T00:00:00Z",
-                        end=f"{last}T23:59:59Z")
-        calendar = result["contributionsCollection"]["contributionCalendar"]
-        for week in calendar["weeks"]:
-            for day in week["contributionDays"]:
-                d = date.fromisoformat(day["date"])
-                if first <= d <= last:
-                    days[d] = day["contributionCount"]
-        for offset in range((last - first).days + 1):
-            d = first + timedelta(days=offset)
-            count = days.get(d)
-            if type(count) is not int or count < 0:
-                raise ValueError(f"Incomplete GitHub calendar at {d}")
-    return days, projects, languages
 
 
 def monthly(days, languages):
@@ -169,17 +134,13 @@ def draw(stats, first, today, mobile):
     return result
 
 
-def render(history, projects, languages, today, days):
-    # Only lifetime trophies need older activity. Use the public grid's
-    # counts for dates covered by both sources, never a sum of both.
-    lifetime = {**history, **days}
+def render(languages, today, days):
     stats = monthly(days, languages)
     cards = {}
     for small in (False, True):
         suffix = "-mobile.svg" if small else ".svg"
         cards["activity" + suffix] = draw(stats, min(days), today, small)
         cards["streak" + suffix] = streaks(days, today, small)
-        cards["trophies" + suffix] = trophies(lifetime, projects, languages, small)
     for svg in cards.values():
         ElementTree.fromstring(svg)
     return cards
@@ -188,9 +149,9 @@ def render(history, projects, languages, today, days):
 def main():
     today = datetime.now(timezone.utc).date()
     login = os.getenv("GITHUB_REPOSITORY_OWNER", "Aashish251")
-    history, projects, languages = collect(login, today)
+    languages = collect_languages(login)
     days = public_calendar(login, today)
-    cards = render(history, projects, languages, today, days)
+    cards = render(languages, today, days)
     for name, svg in cards.items():
         (ASSETS / name).write_text(svg, encoding="utf-8", newline="\n")
     current, best = streak_lengths(days, today)
